@@ -24,18 +24,21 @@ jobs:
         with:
           terraform_version: latest
 
-      - name: Configure Terraform plugin cache
-        run: |
-          echo "TF_PLUGIN_CACHE_DIR=$HOME/.terraform.d/plugin-cache" >>"$GITHUB_ENV"
-          mkdir -p "$HOME/.terraform.d/plugin-cache"
-      - name: Cache Terraform
-        uses: actions/cache@v4
+      - name: Cache Terraform providers
+        uses: actions/cache@v3
         with:
-          path: |
-            ~/.terraform.d/plugin-cache
+          path: .terraform/providers
           key: terraform-${{ runner.os }}-${{ hashFiles('**/.terraform.lock.hcl') }}
           restore-keys: |
             terraform-${{ runner.os }}-
+
+      - name: Cache Terraform modules
+        uses: actions/cache@v3
+        with:
+          path: .terraform/modules
+          key: terraform-modules-${{ runner.os }}-${{ hashFiles('**/*.tf') }}
+          restore-keys: |
+            terraform-modules-${{ runner.os }}-
 
       - name: Initialize Terraform
         run: terraform init
