@@ -1,0 +1,48 @@
+name: Terraform Workflow
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'Select action: create or destroy'
+        required: true
+        default: 'create'
+        type: choice
+        options:
+          - create
+          - destroy
+
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: latest
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ap-south-1
+
+      - name: Initialize Terraform
+        run: terraform init
+
+      - name: Terraform Plan
+        run: terraform plan -out=tfplan
+        env:
+          TF_VAR_action: ${{ github.event.inputs.action }}
+
+      - name: Apply Terraform (if create is selected)
+        if: github.event.inputs.action == 'create'
+        run: terraform apply -auto-approve tfplan
+
+      - name: Destroy Terraform (if destroy is selected)
+        if: github.event.inputs.action == 'destroy'
+        run: terraform destroy -auto-approve
