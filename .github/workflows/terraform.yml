@@ -24,22 +24,6 @@ jobs:
         with:
           terraform_version: latest
 
-      - name: Cache Terraform providers
-        uses: actions/cache@v3
-        with:
-          path: .terraform/providers
-          key: terraform-${{ runner.os }}-${{ hashFiles('**/.terraform.lock.hcl') }}
-          restore-keys: |
-            terraform-${{ runner.os }}-
-
-      - name: Cache Terraform modules
-        uses: actions/cache@v3
-        with:
-          path: .terraform/modules
-          key: terraform-modules-${{ runner.os }}-${{ hashFiles('**/*.tf') }}
-          restore-keys: |
-            terraform-modules-${{ runner.os }}-
-
       - name: Initialize Terraform
         run: terraform init
 
