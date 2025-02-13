@@ -28,9 +28,7 @@ jobs:
         run: terraform init
 
       - name: Terraform Plan
-        run: terraform plan -out=tfplan
-        env:
-          TF_VAR_action: ${{ github.event.inputs.action }}
+        run: terraform plan --var-file=terraform.tfvars -out=tfplan
 
       - name: Apply Terraform (if create is selected)
         if: github.event.inputs.action == 'create'
