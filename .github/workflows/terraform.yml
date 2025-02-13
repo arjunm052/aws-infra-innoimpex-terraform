@@ -27,6 +27,9 @@ jobs:
       - name: Initialize Terraform
         run: terraform init
 
+      - name: List All Files
+        run: ls -ltrh
+
       - name: Terraform Plan
         run: terraform plan --var-file=terraform.tfvars -out=tfplan
 
