@@ -58,7 +58,7 @@ eks_tags = {
 access_entries = [
   {
     kubernetes_groups = []
-    principal_arn     = "arn:aws:iam::314146338819:user/arjun"
+    principal_arn     = "arn:aws:iam::058264479667:user/arjun"
     policy_associations = {
       example = {
         policy_arn = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy"
