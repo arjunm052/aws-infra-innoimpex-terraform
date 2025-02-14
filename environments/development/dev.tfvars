@@ -72,7 +72,7 @@ access_entries = [
 
 #Node Group Configuration
 ami_type       = "AL2_x86_64"
-capacity_type  = "SPOT"
+capacity_type  = "ON_DEMAND"
 disk_size      = 20
 instance_types = ["t3.medium"]
 
@@ -97,7 +97,6 @@ cluster_autoscaler_version = "9.43.2"
 ebs_csi_version = "v1.32.0-eksbuild.1"
 
 metrics_server_version = "3.12.2"
-
 
 
 
