@@ -13,6 +13,9 @@ pipeline {
         choice(name: 'RESOURCE_TYPE', choices: ['all', 'vpc', 'eks'], description: 'Choose the resource type to manage')
     }
 
+    // Define RESOURCE_FOLDERS as a global variable
+    def RESOURCE_FOLDERS = ['eks']  // Add more folders as needed
+
     stages {
         stage('Checkout') {
             steps {
@@ -25,8 +28,6 @@ pipeline {
         stage('Resource Summary') {
             steps {
                 script {
-                    // Define all resource folders (excluding VPC, which is in the root)
-                    def RESOURCE_FOLDERS = ['eks']  // Add more folders as needed
                     def selectedResources = params.RESOURCE_TYPE == 'all' ? RESOURCE_FOLDERS : (params.RESOURCE_TYPE == 'vpc' ? [] : [params.RESOURCE_TYPE])
 
                     // Determine the order of resources based on ACTION and RESOURCE_TYPE
@@ -81,7 +82,6 @@ pipeline {
         stage('Terraform Resources') {
             steps {
                 script {
-                    def RESOURCE_FOLDERS = ['eks']  // Add more folders as needed
                     def selectedResources = params.RESOURCE_TYPE == 'all' ? RESOURCE_FOLDERS : (params.RESOURCE_TYPE == 'vpc' ? [] : [params.RESOURCE_TYPE])
                     def envFile = "$WORKSPACE/environments/$ENVIRONMENT/terraform.tfvars"
 
