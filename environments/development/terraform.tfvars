@@ -98,6 +98,13 @@ ebs_csi_version = "v1.32.0-eksbuild.1"
 
 metrics_server_version = "3.12.2"
 
+#ECR Registry
+ecr_repository_name = "full-stack-app-repo"
+image_tag_mutability = "MUTABLE"
+scan_on_push = false
+encryption_type = "AES256"
+
+
 
 
 

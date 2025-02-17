@@ -8,13 +8,13 @@ pipeline {
     }
 
     parameters {
-        choice(name: 'ENVIRONMENT', choices: ['development', 'prod'], description: 'Choose the environment')
+        choice(name: 'ENVIRONMENT', choices: ['development'], description: 'Choose the environment')
         choice(name: 'ACTION', choices: ['apply', 'destroy'], description: 'Choose whether to apply or destroy the infrastructure')
-        choice(name: 'RESOURCE_TYPE', choices: ['all', 'vpc', 'eks'], description: 'Choose the resource type to manage')
+        choice(name: 'RESOURCE_TYPE', choices: ['all', 'vpc', 'eks', 'ecr'], description: 'Choose the resource type to manage')
     }
 
     // Define RESOURCE_FOLDERS as a global variable
-    def RESOURCE_FOLDERS = ['eks']  // Add more folders as needed
+    def RESOURCE_FOLDERS = ['eks', 'ecr']  // Add more folders as needed
 
     stages {
         stage('Checkout') {
@@ -25,31 +25,31 @@ pipeline {
             }
         }
 
-        stage('Resource Summary') {
-            steps {
-                script {
-                    def selectedResources = params.RESOURCE_TYPE == 'all' ? RESOURCE_FOLDERS : (params.RESOURCE_TYPE == 'vpc' ? [] : [params.RESOURCE_TYPE])
+        // stage('Resource Summary') {
+        //     steps {
+        //         script {
+        //             def selectedResources = params.RESOURCE_TYPE == 'all' ? RESOURCE_FOLDERS : (params.RESOURCE_TYPE == 'vpc' ? [] : [params.RESOURCE_TYPE])
 
-                    // Determine the order of resources based on ACTION and RESOURCE_TYPE
-                    def resourceSummary = []
-                    if (params.ACTION == 'apply') {
-                        // For apply: VPC is always first if selected or if EKS is selected
-                        if (params.RESOURCE_TYPE == 'all' || params.RESOURCE_TYPE == 'vpc' || params.RESOURCE_TYPE == 'eks') {
-                            resourceSummary.add("VPC")
-                        }
-                        resourceSummary.addAll(selectedResources.collect { it.toUpperCase() })  // Ensure EKS is in all caps
-                    } else if (params.ACTION == 'destroy') {
-                        // For destroy: Selected resources first, then VPC
-                        resourceSummary.addAll(selectedResources.collect { it.toUpperCase() })  // Ensure EKS is in all caps
-                        if (params.RESOURCE_TYPE == 'all' || params.RESOURCE_TYPE == 'vpc') {
-                            resourceSummary.add("VPC")
-                        }
-                    }
+        //             // Determine the order of resources based on ACTION and RESOURCE_TYPE
+        //             def resourceSummary = []
+        //             if (params.ACTION == 'apply') {
+        //                 // For apply: VPC is always first if selected or if EKS is selected
+        //                 if (params.RESOURCE_TYPE == 'all' || params.RESOURCE_TYPE == 'vpc' || params.RESOURCE_TYPE == 'eks') {
+        //                     resourceSummary.add("VPC")
+        //                 }
+        //                 resourceSummary.addAll(selectedResources.collect { it.toUpperCase() })  // Ensure EKS is in all caps
+        //             } else if (params.ACTION == 'destroy') {
+        //                 // For destroy: Selected resources first, then VPC
+        //                 resourceSummary.addAll(selectedResources.collect { it.toUpperCase() })  // Ensure EKS is in all caps
+        //                 if (params.RESOURCE_TYPE == 'all' || params.RESOURCE_TYPE == 'vpc') {
+        //                     resourceSummary.add("VPC")
+        //                 }
+        //             }
 
-                    echo "Resources to be ${params.ACTION == 'apply' ? 'created' : 'destroyed'} in the following order: ${resourceSummary.join(' -> ')}"
-                }
-            }
-        }
+        //             echo "Resources to be ${params.ACTION == 'apply' ? 'created' : 'destroyed'} in the following order: ${resourceSummary.join(' -> ')}"
+        //         }
+        //     }
+        // }
 
         stage('Approval') {
             steps {
