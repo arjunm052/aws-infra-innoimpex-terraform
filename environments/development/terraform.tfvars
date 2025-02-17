@@ -105,7 +105,7 @@ scan_on_push = false
 encryption_type = "AES256"
 
 #RDS
-identifier = "app_db"
+identifier = "app"
 engine_version = "8.0"
 instance_class = "db.t3.micro"
 allocated_storage = 5
