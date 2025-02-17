@@ -104,6 +104,49 @@ image_tag_mutability = "MUTABLE"
 scan_on_push = false
 encryption_type = "AES256"
 
+#RDS
+identifier = "app_db"
+engine_version = "8.0"
+instance_class = "db.t3.micro"
+allocated_storage = 5
+
+db_name  = "crud"
+username = "admin"
+manage_master_user_password = true
+port     = 3306
+
+iam_database_authentication_enabled = false
+
+maintenance_window = "Mon:00:00-Mon:03:00"
+backup_window      = "03:00-06:00"
+
+monitoring_interval    = 30
+monitoring_role_name   = "MyRDSMonitoringRole"
+create_monitoring_role = true
+
+tags = {
+  Owner       = "arjun"
+  Environment = "development"
+}
+
+create_db_subnet_group = true
+
+family               = "mysql8.0"
+major_engine_version = "8.0"
+deletion_protection  = true
+
+parameters = [
+  {
+    name  = "character_set_client"
+    value = "utf8mb4"
+  },
+  {
+    name  = "character_set_server"
+    value = "utf8mb4"
+  }
+]
+
+
 
 
 

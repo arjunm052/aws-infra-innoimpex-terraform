@@ -1,4 +1,4 @@
-resource "aws_ecr_repository" "my_private_ecr" {
+resource "aws_ecr_repository" "ecr_repo" {
   name = var.ecr_repository_name
 
   image_tag_mutability = var.image_tag_mutability
