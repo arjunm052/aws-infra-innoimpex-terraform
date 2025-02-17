@@ -57,10 +57,10 @@ variable "iam_database_authentication_enabled" {
   default     = true
 }
 
-variable "vpc_security_group_ids" {
-  type        = list(string)
-  description = "List of security group IDs"
-}
+# variable "vpc_security_group_ids" {
+#   type        = list(string)
+#   description = "List of security group IDs"
+# }
 
 variable "maintenance_window" {
   type        = string
@@ -107,10 +107,10 @@ variable "create_db_subnet_group" {
   default     = true
 }
 
-variable "subnet_ids" {
-  type        = list(string)
-  description = "List of subnet IDs"
-}
+# variable "subnet_ids" {
+#   type        = list(string)
+#   description = "List of subnet IDs"
+# }
 
 variable "family" {
   type        = string
