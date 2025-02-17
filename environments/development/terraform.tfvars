@@ -133,7 +133,7 @@ create_db_subnet_group = true
 
 family               = "mysql8.0"
 major_engine_version = "8.0"
-deletion_protection  = true
+deletion_protection  = false
 
 parameters = [
   {
