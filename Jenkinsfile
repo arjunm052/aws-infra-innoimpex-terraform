@@ -22,13 +22,13 @@ pipeline {
             }
         }
 
-        stage('Approval') {
-            steps {
-                script {
-                    input message: "Do you want to proceed with Terraform ${params.ACTION} for ${params.RESOURCE_TYPE}?", ok: "Proceed"
-                }
-            }
-        }
+        // stage('Approval') {
+        //     steps {
+        //         script {
+        //             input message: "Do you want to proceed with Terraform ${params.ACTION} for ${params.RESOURCE_TYPE}?", ok: "Proceed"
+        //         }
+        //     }
+        // }
 
         stage('Terraform VPC') {
             when {
