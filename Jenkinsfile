@@ -10,7 +10,7 @@ pipeline {
     parameters {
         choice(name: 'ENVIRONMENT', choices: ['development'], description: 'Choose the environment')
         choice(name: 'ACTION', choices: ['apply', 'destroy'], description: 'Choose whether to apply or destroy the infrastructure')
-        choice(name: 'RESOURCE_TYPE', choices: ['all', 'vpc', 'eks', 'ecr'], description: 'Choose the resource type to manage')
+        choice(name: 'RESOURCE_TYPE', choices: ['all', 'vpc', 'eks', 'ecr', 'rds'], description: 'Choose the resource type to manage')
     }
 
     stages {
@@ -53,7 +53,7 @@ pipeline {
         stage('Terraform Resources') {
             steps {
                 script {
-                    def RESOURCE_FOLDERS = ['eks', 'ecr'] 
+                    def RESOURCE_FOLDERS = ['eks', 'ecr', 'rds'] 
                     def selectedResources = params.RESOURCE_TYPE == 'all' ? RESOURCE_FOLDERS : (params.RESOURCE_TYPE == 'vpc' ? [] : [params.RESOURCE_TYPE])
                     def envFile = "$WORKSPACE/environments/$ENVIRONMENT/terraform.tfvars"
 
