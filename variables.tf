@@ -36,6 +36,7 @@ variable "private_subnets" {
 variable "db_subnets" {
   description = "List of database subnet CIDR blocks"
   type        = list(string)
+  default     = []
 }
 
 variable "enable_nat_gateway" {
