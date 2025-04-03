@@ -59,7 +59,7 @@ pipeline {
 
                     selectedResources.each { resource ->
                         dir("$WORKSPACE/${resource}") {
-                            sh 'terraform init'
+                            sh 'terraform init --upgrade'
                             sh 'terraform validate'
                             sh "terraform plan --var-file=${envFile} -out=tfplan-${resource}"
                             sh "terraform show tfplan-${resource}"  // Print plan output to console
